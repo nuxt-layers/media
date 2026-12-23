@@ -1,0 +1,11 @@
+# Media — Storage-facing target facet
+
+This bounded consumer contract derives from the approved [Media conceptual design](https://github.com/nuxt-layers/architecture/blob/master/docs/capabilities/media/capability-record.md). Target compatibility 1; not a complete Media contract or claim of implementation. Media owns media identity, revisions, access/use decisions, rendition budget and processing, business references, eligibility and retirement; Storage owns byte custody and actual physical admission. 
+
+```ts
+type MediaFilesV2 = Pick<import('@nuxt-layers/storage/contracts').StorageService,
+ 'put'|'signUpload'|'multipart'|'claim'|'get'|'head'|'copy'|'signDownload'|'publicUrl'|
+ 'restrict'|'releaseRestriction'|'remove'|'release'|'disposalStatus'|'operationStatus'|'usage'>
+```
+
+Inject storageFor('media') with compatibility 2. Source resolves exact personal/organisational group and data region, current source authority, commercial allowance, immutable candidate revision, expected digest/size/type and durable command key. Media's rendition budget is a source planning/admission bound, not a second authoritative physical usage ledger or duplicated Storage reservation. Every actual placement reserves independently in Storage against all applicable limits. Verify actual byte claim and candidate safety independently; never publish original staged/unverified bytes. Eligibility is bound to candidate digest, revision, action, current assessment/policy and source decision; public copy/publication requires separate current permission. Private staging does not imply content eligibility. Media commits candidate revision only on confirmed relevant object receipts; pending/unknown leaves candidates fenced and reconciles using original operation/idempotency key. Failed source transaction invokes release with current disposal authority. Replacements preserve prior ready revision until candidate verified and source transaction committed; reference-aware retirement supplies exact disposal instruction and retains qualified live/replica/backup/grant/cache evidence until resolved. Never infer complete erasure from byte removal. Scope mismatch, stale authority/content or hold fail closed. No private imports, raw provider or host-owned Media logic; no Storage-to-Media dependency.
