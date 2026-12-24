@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "artefact": "media",
+  "requirements": [
+    {
+      "id": "media-database",
+      "kind": "database",
+      "port": "database",
+      "contract": "CONTRACT.md",
+      "compatibility": "PostgreSQL 18, pg-compatible pools; owner schema media, separate migration and runtime roles, row-level security, transactions; protected backup and recovery with media copies retained at most 30 days unless a qualified hold applies (DB-01)",
+      "optional": false,
+      "failureBehavior": "Refuse reads, writes and delivery; preserve committed state and reconcile receipts before reopening."
+    },
+    {
+      "id": "media-byte-storage",
+      "kind": "object-storage",
+      "port": "storage",
+      "contract": "CONTRACT.md",
+      "compatibility": "Scoped Storage service (StorageService 2) for staged transfer, integrity, private streaming, deletion, usage and operation status; the host binds the object provider through Storage, never direct S3 (ST-01, ST-02)",
+      "optional": false,
+      "failureBehavior": "Refuse affected intake, processing and delivery; keep candidates fenced and reservations held until reconciled."
+    },
+    {
+      "id": "media-processing-isolation",
+      "kind": "isolated-worker",
+      "port": "processing",
+      "contract": "CONTRACT.md",
+      "compatibility": "Isolated, network-disabled, non-privileged workers with at most 512 MiB memory, 60 s image or text and 120 s PDF budgets, 4 per installation and 2 per group by default, protected scratch space with bounded cleanup",
+      "optional": false,
+      "failureBehavior": "Accept no processing without isolation; leave candidates pending or held and retry within bounds."
+    },
+    {
+      "id": "media-qualified-utc",
+      "kind": "time-assurance",
+      "port": "clock",
+      "contract": "CONTRACT.md",
+      "compatibility": "Qualified UTC evidence for expiry, retention and audit instants (UTC-01)",
+      "optional": false,
+      "failureBehavior": "Refuse affected allocation, expiry, commitment and release."
+    }
+  ]
+}
