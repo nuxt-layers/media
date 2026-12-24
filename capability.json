@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "1",
+  "name": "@nuxt-layers/media",
+  "version": "0.0.0",
+  "classification": "platform",
+  "status": "target-contract",
+  "provides": [
+    {
+      "capability": "Media",
+      "contractVersion": "1",
+      "interfaces": [
+        "media-intake",
+        "media-processing",
+        "media-description",
+        "media-delivery",
+        "media-retirement",
+        "media-usage",
+        "media-reference-admission",
+        "media-enforcement",
+        "media-portability",
+        "media-events",
+        "media-report-source",
+        "media-source-projection",
+        "media-jobs",
+        "media-configuration",
+        "media-errors",
+        "media-http",
+        "media-presentation",
+        "help-resources",
+        "internationalisation-resources"
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "capability": "StorageService",
+      "contractVersion": "2",
+      "optional": false,
+      "interfaces": [
+        "staged-transfer",
+        "byte-integrity",
+        "file-placement",
+        "file-delivery",
+        "file-deletion",
+        "storage-usage",
+        "quota-admission",
+        "protection-and-recovery"
+      ],
+      "purpose": "Staged transfer, byte integrity, placement, delivery, deletion, usage, quota admission and recovery through the Files facet (CONTRACT.md \u00a713.6)."
+    },
+    {
+      "capability": "Identity",
+      "contractVersion": "1",
+      "optional": false,
+      "interfaces": [
+        "standing-query"
+      ],
+      "purpose": "Current principal, group, standing and data region."
+    },
+    {
+      "capability": "Authentication",
+      "contractVersion": "2",
+      "optional": false,
+      "interfaces": [
+        "authentication-assertion"
+      ],
+      "purpose": "Trusted person or service assertion for the caller."
+    },
+    {
+      "capability": "Authorisation",
+      "contractVersion": "5",
+      "optional": false,
+      "interfaces": [
+        "access-decision"
+      ],
+      "purpose": "Decisions on the declared media permissions and resource scope."
+    },
+    {
+      "capability": "ContentSecurity",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": false,
+      "interfaces": [
+        "assessment-request",
+        "scanner-finding"
+      ],
+      "purpose": "Assessment requests and revision-bound eligibility evidence; content stays held without it."
+    },
+    {
+      "capability": "Clock",
+      "contractVersion": "1",
+      "optional": false,
+      "interfaces": [
+        "current-time",
+        "temporal-arithmetic"
+      ],
+      "purpose": "Qualified instants for expiry, retention and retries."
+    },
+    {
+      "capability": "UuidGenerator",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": false,
+      "interfaces": [
+        "generate-uuid"
+      ],
+      "purpose": "Record, event and reference identifiers."
+    },
+    {
+      "capability": "Cryptographic",
+      "contractVersion": "1",
+      "optional": false,
+      "interfaces": [
+        "content-digests"
+      ],
+      "purpose": "Content digests and intent commitments."
+    },
+    {
+      "capability": "ErrorNormalisation",
+      "contractVersion": "1",
+      "optional": false,
+      "interfaces": [
+        "normalise-error"
+      ],
+      "purpose": "Safe shared error projections and the media catalogue."
+    },
+    {
+      "capability": "IamIntegration",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "caller-resolution",
+        "access-decision-port"
+      ],
+      "purpose": "Selected suite composition; otherwise the host binds the underlying contracts."
+    },
+    {
+      "capability": "Configuration",
+      "contractVersion": "2",
+      "optional": true,
+      "interfaces": [
+        "effective-settings",
+        "setting-declaration"
+      ],
+      "purpose": "Governed settings mode."
+    },
+    {
+      "capability": "Audit",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "evidence-intake"
+      ],
+      "purpose": "Independent evidence custody where policy mandates it."
+    },
+    {
+      "capability": "Subscription",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "entitlement-decision"
+      ],
+      "purpose": "Entitled allowance mode."
+    },
+    {
+      "capability": "Privacy",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "disclosure-constraint",
+        "retention-coordination"
+      ],
+      "purpose": "Disclosure and retention constraints and rights requests."
+    },
+    {
+      "capability": "LegalCompliance",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "qualified-constraint",
+        "hold-instruction"
+      ],
+      "purpose": "Qualified constraints and holds."
+    },
+    {
+      "capability": "Moderation",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "moderation-decision",
+        "case-intake"
+      ],
+      "purpose": "Case-based enforcement and report intake."
+    },
+    {
+      "capability": "Workflow",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "approval-outcome"
+      ],
+      "purpose": "Policy-mandated approval outcomes."
+    },
+    {
+      "capability": "Scheduler",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "schedule-registration",
+        "occurrence-dispatch"
+      ],
+      "purpose": "Unattended maintenance."
+    },
+    {
+      "capability": "MessageQueue",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "message-handoff",
+        "message-replay"
+      ],
+      "purpose": "Distributed event relay and replay."
+    },
+    {
+      "capability": "Logging",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "diagnostic-intake"
+      ],
+      "purpose": "Diagnostic intake."
+    },
+    {
+      "capability": "Observability",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "signal-intake"
+      ],
+      "purpose": "Operational signals."
+    },
+    {
+      "capability": "Search",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "source-registration",
+        "index-projection"
+      ],
+      "purpose": "Shared discovery contribution."
+    },
+    {
+      "capability": "Caching",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "cache-read",
+        "cache-write"
+      ],
+      "purpose": "Immutable manifest acceleration."
+    },
+    {
+      "capability": "Metadata",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "classification-assignment"
+      ],
+      "purpose": "Optional shared vocabulary."
+    },
+    {
+      "capability": "Profile",
+      "contractVersion": "2",
+      "optional": true,
+      "interfaces": [
+        "profile-query"
+      ],
+      "purpose": "Permitted uploader display."
+    },
+    {
+      "capability": "Localisation",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "translation-request"
+      ],
+      "purpose": "Optional translation coordination."
+    },
+    {
+      "capability": "Integrations",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "provider-operation"
+      ],
+      "purpose": "Approved external exchange."
+    },
+    {
+      "capability": "SemanticPresentationTheme",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "effective-theme"
+      ],
+      "purpose": "Theme for the optional presentation."
+    },
+    {
+      "capability": "UI",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "component-library"
+      ],
+      "purpose": "Accessible components for the optional presentation."
+    },
+    {
+      "capability": "FileLibrary",
+      "contractVersion": "1",
+      "optional": false,
+      "interfaces": [
+        "attachment-validation",
+        "attachment-reference"
+      ],
+      "purpose": "Attachment values, filename rules and pure validation."
+    }
+  ],
+  "publicExports": [
+    ".",
+    "./contracts",
+    "./server",
+    "./client",
+    "./presentation",
+    "./testing",
+    "./i18n/en-GB.json",
+    "./tailwind.css",
+    "./capability"
+  ],
+  "ports": [
+    {
+      "port": "database",
+      "optional": false,
+      "purpose": "Owned PostgreSQL schema media with a separate runtime role"
+    },
+    {
+      "port": "storage",
+      "optional": false,
+      "purpose": "Scoped Storage files for source media"
+    },
+    {
+      "port": "access",
+      "optional": false,
+      "purpose": "Permission decisions"
+    },
+    {
+      "port": "directory",
+      "optional": false,
+      "purpose": "Group, standing and data region"
+    },
+    {
+      "port": "callers",
+      "optional": false,
+      "purpose": "Trusted caller resolution"
+    },
+    {
+      "port": "safety",
+      "optional": false,
+      "purpose": "Assessment requests and eligibility"
+    },
+    {
+      "port": "clock",
+      "optional": false,
+      "purpose": "Qualified time"
+    },
+    {
+      "port": "identifiers",
+      "optional": false,
+      "purpose": "UUIDs"
+    },
+    {
+      "port": "digests",
+      "optional": false,
+      "purpose": "SHA-256"
+    },
+    {
+      "port": "errors",
+      "optional": false,
+      "purpose": "Error normalisation"
+    },
+    {
+      "port": "attachments",
+      "optional": false,
+      "purpose": "Filename and attachment rules"
+    },
+    {
+      "port": "processing",
+      "optional": false,
+      "purpose": "Isolated processing workers"
+    },
+    {
+      "port": "audit",
+      "optional": true,
+      "purpose": "Required where policy mandates independent custody"
+    },
+    {
+      "port": "entitlements",
+      "optional": true,
+      "purpose": "Required in entitled mode"
+    },
+    {
+      "port": "constraints",
+      "optional": true,
+      "purpose": "Required for applicable privacy, legal, moderation or approval modes"
+    },
+    {
+      "port": "configuration",
+      "optional": true,
+      "purpose": "Required in governed settings mode"
+    },
+    {
+      "port": "references",
+      "optional": true,
+      "purpose": "Verification of consumer references; required for use reservations"
+    },
+    {
+      "port": "sharing",
+      "optional": true,
+      "purpose": "Access grant procedure"
+    },
+    {
+      "port": "publish",
+      "optional": true,
+      "purpose": "Required for distributed relay"
+    },
+    {
+      "port": "diagnostics",
+      "optional": true,
+      "purpose": "Log intake"
+    },
+    {
+      "port": "cache",
+      "optional": true,
+      "purpose": "Cache of immutable public content"
+    }
+  ],
+  "integration": {
+    "compose": "composeMedia",
+    "contract": "CONTRACT.md"
+  }
+}
