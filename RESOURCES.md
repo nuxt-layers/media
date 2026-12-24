@@ -101,6 +101,7 @@ Informative. Published contracts consumed or checked for compatibility. Where an
 | Profile contract | Uploader display | [CONTRACT.md](https://github.com/nuxt-layers/profile/blob/master/CONTRACT.md) |
 | Localisation contract | Translation | [CONTRACT.md](https://github.com/nuxt-layers/localisation/blob/master/CONTRACT.md) |
 | Workflow contract | Approval outcomes | [CONTRACT.md](https://github.com/nuxt-layers/workflow/blob/master/CONTRACT.md) |
+| Metadata contract | Shared vocabulary | [CONTRACT.md](https://github.com/nuxt-layers/metadata/blob/master/CONTRACT.md) |
 | Integrations contract | External exchange | [CONTRACT.md](https://github.com/nuxt-layers/integrations/blob/master/CONTRACT.md) |
 | IAM Integration contract | Suite composition | [CONTRACT.md](https://github.com/nuxt-layers/iam-integration/blob/master/CONTRACT.md) |
 | UI contract | Components | [CONTRACT.md](https://github.com/nuxt-layers/ui/blob/master/CONTRACT.md) |
