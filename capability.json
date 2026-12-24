@@ -46,7 +46,7 @@
         "quota-admission",
         "protection-and-recovery"
       ],
-      "purpose": "Staged transfer, byte integrity, placement, delivery, deletion, usage, quota admission and recovery through the Files facet (CONTRACT.md \u00a713.6)."
+      "purpose": "Staged transfer, byte integrity, placement, delivery, deletion, usage, quota admission and recovery through the Files facet (CONTRACT.md §13.6)."
     },
     {
       "capability": "Identity",
@@ -97,9 +97,8 @@
       "purpose": "Qualified instants for expiry, retention and retries."
     },
     {
-      "capability": "UuidGenerator",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "capability": "UUIDGenerator",
+      "contractVersion": "1",
       "optional": false,
       "interfaces": [
         "generate-uuid"
