@@ -805,7 +805,8 @@ None of these prevents consuming this contract; each must be settled before the 
 | Content Security assessment request | Compatibility-1 target supplied by Content Security; see source screening cooperation below. Existing receiving shape retained. |
 | Publisher asset use | Publisher does not reserve use; the [§13.1](#131-publisher-assets) adapter applies |
 | Subscription media entitlement | No published facet for Media; `MediaEntitlementPort` is Media's receiving shape |
-| Moderation, Search, Metadata, Workflow, IAM Integration | Contracts absent, partial or not yet declared; receiving shapes above apply |
+| Moderation, Search, Workflow, IAM Integration | Contracts absent, partial or not yet declared; receiving shapes above apply |
+| Metadata | Contract 1 (target) published. Optional shared vocabulary uses `MetadataService.validateSelection`; assignments held by Metadata need Media registered as a source. Media defines no vocabulary behaviour of its own yet |
 | HEIC (HEVC) decoding | The design requires HEIC with a permissively licensed chain; a suitable decoder and its patent position are unverified. This gates release; no format may be dropped without owner approval |
 
 ## UUID Generator dependency binding
