@@ -1,0 +1,670 @@
+{
+  "schemaVersion": 1,
+  "profile": "conceptual",
+  "id": "media",
+  "name": "Media",
+  "description": "Owns secure media intake, metadata, processing, access, derivatives and retirement; file bytes remain Storage-owned. Approved conceptual scope includes supported image, PDF and text formats.",
+  "kind": "capability",
+  "subtype": "service",
+  "classification": "platform",
+  "ownership": "domain",
+  "designRecord": "docs/capabilities/media/capability-record.md",
+  "provides": [
+    {
+      "id": "media-intake",
+      "type": "service",
+      "description": "media intake within the stated ownership boundary."
+    },
+    {
+      "id": "media-processing",
+      "type": "service",
+      "description": "media processing within the stated ownership boundary."
+    },
+    {
+      "id": "media-description",
+      "type": "service",
+      "description": "media description within the stated ownership boundary."
+    },
+    {
+      "id": "media-delivery",
+      "type": "service",
+      "description": "media delivery within the stated ownership boundary."
+    },
+    {
+      "id": "media-retirement",
+      "type": "service",
+      "description": "media retirement within the stated ownership boundary."
+    },
+    {
+      "id": "media-usage",
+      "type": "query",
+      "description": "Scoped allowance, retained/reserved usage and cleanup candidates."
+    },
+    {
+      "id": "media-reference-admission",
+      "type": "service",
+      "description": "Revision/audience-bound reference reservations, confirmation and reconciliation."
+    },
+    {
+      "id": "media-enforcement",
+      "type": "service",
+      "description": "Qualified restrictions, revocation and disposition receipts."
+    },
+    {
+      "id": "media-portability",
+      "type": "service",
+      "description": "Scoped inventory export and manifest import."
+    },
+    {
+      "id": "media-events",
+      "type": "event",
+      "description": "Committed versioned source facts and durable outbox."
+    },
+    {
+      "id": "media-report-source",
+      "type": "query",
+      "description": "Authorised native measures and reporting contributions."
+    },
+    {
+      "id": "media-source-projection",
+      "type": "data",
+      "description": "Versioned authorised discovery projections and withdrawals."
+    },
+    {
+      "id": "media-jobs",
+      "type": "service",
+      "description": "Bounded durable work, maintenance and status."
+    },
+    {
+      "id": "media-configuration",
+      "type": "configuration",
+      "description": "Owned technical setting declarations and effective inputs."
+    },
+    {
+      "id": "media-errors",
+      "type": "errors",
+      "description": "Stable source error definitions."
+    },
+    {
+      "id": "media-http",
+      "type": "http-api",
+      "description": "Guarded typed operation transport."
+    },
+    {
+      "id": "media-presentation",
+      "type": "presentation",
+      "description": "Optional library, picker, preview and administrative workspace."
+    },
+    {
+      "id": "help-resources",
+      "type": "data",
+      "description": "Native contextual and operational help."
+    },
+    {
+      "id": "internationalisation-resources",
+      "type": "data",
+      "description": "Source-owned namespaced interface messages."
+    }
+  ],
+  "requires": [
+    {
+      "id": "storage",
+      "interface": "staged-transfer",
+      "optional": false,
+      "scope": "Private upload staging and claim",
+      "rationale": "Media requires private upload staging and claim through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "storage",
+      "interface": "byte-integrity",
+      "optional": false,
+      "scope": "Actual immutable byte verification",
+      "rationale": "Media requires actual immutable byte verification through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "storage",
+      "interface": "file-placement",
+      "optional": false,
+      "scope": "Scoped rendition custody",
+      "rationale": "Media requires scoped rendition custody through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "storage",
+      "interface": "file-delivery",
+      "optional": false,
+      "scope": "Authorised scoped byte streaming",
+      "rationale": "Media requires authorised scoped byte streaming through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "storage",
+      "interface": "file-deletion",
+      "optional": false,
+      "scope": "Confirmed removal",
+      "rationale": "Media requires confirmed removal through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "storage",
+      "interface": "storage-usage",
+      "optional": false,
+      "scope": "Provider usage reconciliation",
+      "rationale": "Media requires provider usage reconciliation through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "storage",
+      "interface": "quota-admission",
+      "optional": false,
+      "scope": "Technical capacity admission",
+      "rationale": "Media requires technical capacity admission through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "storage",
+      "interface": "protection-and-recovery",
+      "optional": false,
+      "scope": "Recovery and copy-disposition evidence",
+      "rationale": "Media requires recovery and copy-disposition evidence through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "identity",
+      "interface": "standing-query",
+      "optional": false,
+      "scope": "Current principal and scope standing",
+      "rationale": "Media requires current principal and scope standing through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "authentication",
+      "interface": "authentication-assertion",
+      "optional": false,
+      "scope": "Trusted caller and service identity",
+      "rationale": "Media requires trusted caller and service identity through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "authorisation",
+      "interface": "access-decision",
+      "optional": false,
+      "scope": "Protected operations and resource decisions",
+      "rationale": "Media requires protected operations and resource decisions through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "content-security",
+      "interface": "assessment-request",
+      "optional": false,
+      "scope": "Mandatory upload and release assessments",
+      "rationale": "Media requires mandatory upload and release assessments through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "content-security",
+      "interface": "scanner-finding",
+      "optional": false,
+      "scope": "Revision-bound required safety evidence",
+      "rationale": "Media requires revision-bound required safety evidence through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "clock",
+      "interface": "current-time",
+      "optional": false,
+      "scope": "Qualified instants and expiry",
+      "rationale": "Media requires qualified instants and expiry through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "clock",
+      "interface": "temporal-arithmetic",
+      "optional": false,
+      "scope": "Expiry, retention and retry intervals",
+      "rationale": "Media requires expiry, retention and retry intervals through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "random-signature",
+      "interface": "generate-uuid",
+      "optional": false,
+      "scope": "Source record and event identifiers",
+      "rationale": "Media requires source record and event identifiers through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "cryptographic",
+      "interface": "content-digests",
+      "optional": false,
+      "scope": "Byte integrity and intent commitments",
+      "rationale": "Media requires byte integrity and intent commitments through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "error-normalisation",
+      "interface": "normalise-error",
+      "optional": false,
+      "scope": "Shared safe error representation",
+      "rationale": "Media requires shared safe error representation through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "iam-integration",
+      "interface": "caller-resolution",
+      "optional": true,
+      "scope": "Selected IAM suite composition",
+      "absenceMode": "Host binds trusted equivalent underlying IAM contracts.",
+      "rationale": "Media requires selected iam suite composition through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "iam-integration",
+      "interface": "access-decision-port",
+      "optional": true,
+      "scope": "Selected IAM suite composition",
+      "absenceMode": "Host binds underlying Authorisation contract.",
+      "rationale": "Media requires selected iam suite composition through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "configuration",
+      "interface": "effective-settings",
+      "optional": true,
+      "scope": "Governed settings mode",
+      "absenceMode": "Only explicitly approved static defaults remain; refuse affected changes.",
+      "rationale": "Media requires governed settings mode through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "configuration",
+      "interface": "setting-declaration",
+      "optional": true,
+      "scope": "Governed settings mode",
+      "absenceMode": "No governed configuration changes until available.",
+      "rationale": "Media requires governed settings mode through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "audit",
+      "interface": "evidence-intake",
+      "optional": true,
+      "scope": "Policy-required independent evidence custody",
+      "absenceMode": "Hold/refuse actions requiring independent acceptance; emergency protection persists local evidence.",
+      "rationale": "Media requires policy-required independent evidence custody through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "subscription",
+      "interface": "entitlement-decision",
+      "optional": true,
+      "scope": "Entitled allowance mode",
+      "absenceMode": "No new entitled allocations on stale or absent decision; explicit non-entitled defaults only.",
+      "rationale": "Media requires entitled allowance mode through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "privacy",
+      "interface": "disclosure-constraint",
+      "optional": true,
+      "scope": "Applicable privacy restrictions",
+      "absenceMode": "Hold affected disclosure when required constraint unavailable.",
+      "rationale": "Media requires applicable privacy restrictions through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "privacy",
+      "interface": "retention-coordination",
+      "optional": true,
+      "scope": "Qualified rights and disposition",
+      "absenceMode": "Hold affected disposition pending qualified instructions.",
+      "rationale": "Media requires qualified rights and disposition through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "legal-compliance",
+      "interface": "qualified-constraint",
+      "optional": true,
+      "scope": "Applicable legal restrictions",
+      "absenceMode": "Hold affected operations pending qualified decision.",
+      "rationale": "Media requires applicable legal restrictions through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "legal-compliance",
+      "interface": "hold-instruction",
+      "optional": true,
+      "scope": "Preservation and disposal obligations",
+      "absenceMode": "Preserve affected bytes without disclosure pending resolution.",
+      "rationale": "Media requires preservation and disposal obligations through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "moderation",
+      "interface": "moderation-decision",
+      "optional": true,
+      "scope": "Case-based enforcement",
+      "absenceMode": "Native emergency protection remains; no invented case outcome.",
+      "rationale": "Media requires case-based enforcement through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "moderation",
+      "interface": "case-intake",
+      "optional": true,
+      "scope": "Public report entry",
+      "absenceMode": "Disable report entry unless required reporting mode is available; refuse affected public exposure if mandated.",
+      "rationale": "Media requires public report entry through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "workflow",
+      "interface": "approval-outcome",
+      "optional": true,
+      "scope": "Policy-mandated procedures",
+      "absenceMode": "Refuse affected action without verified completion.",
+      "rationale": "Media requires policy-mandated procedures through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "scheduler",
+      "interface": "schedule-registration",
+      "optional": true,
+      "scope": "Unattended maintenance",
+      "absenceMode": "Durable jobs remain pending; no claim of unattended readiness.",
+      "rationale": "Media requires unattended maintenance through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "scheduler",
+      "interface": "occurrence-dispatch",
+      "optional": true,
+      "scope": "Unattended maintenance",
+      "absenceMode": "Explicit authenticated maintenance handler remains; expiry enforced synchronously.",
+      "rationale": "Media requires unattended maintenance through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "message-queue",
+      "interface": "message-handoff",
+      "optional": true,
+      "scope": "Distributed event relay",
+      "absenceMode": "Durable outbox retained; no distributed delivery claim.",
+      "rationale": "Media requires distributed event relay through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "message-queue",
+      "interface": "message-replay",
+      "optional": true,
+      "scope": "Distributed replay",
+      "absenceMode": "Source reconciliation remains available; no replay claim.",
+      "rationale": "Media requires distributed replay through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "logging",
+      "interface": "diagnostic-intake",
+      "optional": true,
+      "scope": "Diagnostic sink",
+      "absenceMode": "Bounded local health and non-recursive fallback.",
+      "rationale": "Media requires diagnostic sink through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "observability",
+      "interface": "signal-intake",
+      "optional": true,
+      "scope": "Operational signals",
+      "absenceMode": "Qualified native status remains available.",
+      "rationale": "Media requires operational signals through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "search",
+      "interface": "source-registration",
+      "optional": true,
+      "scope": "Shared discovery contribution",
+      "absenceMode": "Native scoped inventory remains; no shared discovery.",
+      "rationale": "Media requires shared discovery contribution through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "search",
+      "interface": "index-projection",
+      "optional": true,
+      "scope": "Shared discovery contribution",
+      "absenceMode": "Native reads remain; no derived discovery claims.",
+      "rationale": "Media requires shared discovery contribution through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-read",
+      "optional": true,
+      "scope": "Selected immutable manifest acceleration",
+      "absenceMode": "Use authoritative path.",
+      "rationale": "Media requires selected immutable manifest acceleration through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-write",
+      "optional": true,
+      "scope": "Selected immutable manifest acceleration",
+      "absenceMode": "Use authoritative path.",
+      "rationale": "Media requires selected immutable manifest acceleration through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "metadata",
+      "interface": "classification-assignment",
+      "optional": true,
+      "scope": "Optional shared vocabulary",
+      "absenceMode": "Native metadata unaffected; no taxonomy enrichment.",
+      "rationale": "Media requires optional shared vocabulary through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "profile",
+      "interface": "profile-query",
+      "optional": true,
+      "scope": "Permitted uploader display",
+      "absenceMode": "Use minimal authorised identifier or omit display name.",
+      "rationale": "Media requires permitted uploader display through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "localisation",
+      "interface": "translation-request",
+      "optional": true,
+      "scope": "Selected translation coordination",
+      "absenceMode": "Source locale and approved interface fallback remain.",
+      "rationale": "Media requires selected translation coordination through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "integrations",
+      "interface": "provider-operation",
+      "optional": true,
+      "scope": "Selected external exchange",
+      "absenceMode": "Native upload/export remains; reject unavailable exchange.",
+      "rationale": "Media requires selected external exchange through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "theme-manager",
+      "interface": "effective-theme",
+      "optional": true,
+      "scope": "Enabled GUI",
+      "absenceMode": "Headless only; disable unavailable presentation.",
+      "rationale": "Media requires enabled gui through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "ui",
+      "interface": "component-library",
+      "optional": true,
+      "scope": "Enabled GUI",
+      "absenceMode": "Headless only; disable unavailable presentation.",
+      "rationale": "Media requires enabled gui through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "file-library",
+      "interface": "attachment-validation",
+      "optional": false,
+      "scope": "Common file metadata and transfer validation",
+      "rationale": "Media requires common file metadata and transfer validation through the designated source-owned public contract; see the canonical specification."
+    },
+    {
+      "id": "file-library",
+      "interface": "attachment-reference",
+      "optional": false,
+      "scope": "Typed attachment interoperability",
+      "rationale": "Media requires typed attachment interoperability through the designated source-owned public contract; see the canonical specification."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "storage",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "content-security",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "publisher",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "privacy",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "authorisation",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "metadata",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "search",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "identity",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "authentication",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "iam-integration",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "clock",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "random-signature",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "cryptographic",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "error-normalisation",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "configuration",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "audit",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "subscription",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "legal-compliance",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "moderation",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "workflow",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "scheduler",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "message-queue",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "logging",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "observability",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "reporting",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "caching",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "profile",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "localisation",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "integrations",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "theme-manager",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "ui",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "gallery",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "content-editor",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "location",
+      "type": "information-exchange",
+      "rationale": "Scoped public cooperation and ownership defined in the canonical Media specification."
+    },
+    {
+      "target": "file-library",
+      "type": "interface-consumption",
+      "interface": "attachment-validation",
+      "rationale": "Use canonical pure attachment validation without transferring source authority."
+    }
+  ],
+  "governingDecisions": [
+    "ADR-0001",
+    "ADR-0011",
+    "ADR-0012",
+    "ADR-0016",
+    "ADR-0019",
+    "ADR-0022"
+  ],
+  "unresolvedRelationships": []
+}
